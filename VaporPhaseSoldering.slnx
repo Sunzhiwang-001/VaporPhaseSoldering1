@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="VPS.Communication/VPS.Communication.csproj" />
+  <Project Path="VPS.Core/VPS.Core.csproj" />
+  <Project Path="VPS.DataAccess/VPS.DataAccess.csproj" />
+  <Project Path="VPS.Services/VPS.Services.csproj" />
+  <Project Path="VPS.Shell/VPS.Shell.csproj" />
+  <Project Path="VPS.ViewModels/VPS.ViewModels.csproj" />
+  <Project Path="VPS.Views/VPS.Views.csproj" />
+</Solution>

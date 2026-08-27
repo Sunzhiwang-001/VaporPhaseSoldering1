@@ -1,0 +1,67 @@
+<UserControl x:Class="VPS.Views.Views.TrendView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:oxy="http://oxyplot.org/wpf"
+             Loaded="TrendView_Loaded">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <DockPanel>
+            <TextBlock DockPanel.Dock="Left" FontSize="24" FontWeight="SemiBold" Text="多路温区曲线" />
+            <TextBlock Margin="16,7,0,0" Foreground="#475569" Text="{Binding StatusText}" />
+        </DockPanel>
+
+        <Grid Grid.Row="1" Margin="0,14,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Margin="0,0,10,0" Background="White" BorderBrush="#D7DCE2" BorderThickness="1" CornerRadius="6">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Margin="12,10,12,8" FontSize="16" FontWeight="SemiBold" Text="历史批次" />
+                    <DataGrid ItemsSource="{Binding BatchList}"
+                              SelectedItem="{Binding SelectedBatch, Mode=TwoWay}"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              RowHeight="28">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="批次号" Binding="{Binding BatchNo}" Width="*" />
+                            <DataGridTextColumn Header="开始时间" Binding="{Binding StartedAt, StringFormat=HH:mm:ss}" Width="78" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="White" BorderBrush="#D7DCE2" BorderThickness="1" CornerRadius="6">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <oxy:PlotView Model="{Binding PlotModel}" Background="White" />
+                    <UniformGrid Grid.Row="1" Columns="4" Margin="16">
+                        <TextBlock Text="{Binding CurrentTemp1, StringFormat=温区1：{0:F1} ℃}" />
+                        <TextBlock Text="{Binding CurrentTemp2, StringFormat=温区2：{0:F1} ℃}" />
+                        <TextBlock Text="{Binding BatchInfoText, StringFormat=批次：{0}}" />
+                        <TextBlock Text="{Binding CacheInfo}" />
+                    </UniformGrid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <WrapPanel Grid.Row="2">
+            <Button Width="110" Height="36" Margin="0,0,8,0" Content="生成测试批次" Click="GenerateTestBatch_Click" />
+            <Button Width="100" Height="36" Margin="0,0,8,0" Content="实时曲线" Click="Realtime_Click" />
+            <Button Width="100" Height="36" Margin="0,0,8,0" Content="历史查询" Click="History_Click" />
+            <Button Width="100" Height="36" Margin="0,0,8,0" Content="放大" />
+            <Button Width="100" Height="36" Margin="0,0,8,0" Content="缩小" />
+            <Button Width="100" Height="36" Margin="0,0,8,0" Content="导出" Click="Export_Click" />
+        </WrapPanel>
+    </Grid>
+</UserControl>

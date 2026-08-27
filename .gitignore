@@ -1,0 +1,27 @@
+# Build results
+bin/
+obj/
+Debug/
+Release/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+
+# .NET
+*.csproj.user
+*.nupkg
+*.snupkg
+
+# Runtime
+*.log
+*.tmp
+
+# Database
+*.db
+*.sqlite
