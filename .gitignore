@@ -25,3 +25,8 @@ Release/
 # Database
 *.db
 *.sqlite
+
+# ===== TRAE 规则与索引忽略清单（需入库） =====
+.trae/*
+!.trae/rules/
+!.trae/.ignore
